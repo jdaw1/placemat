@@ -1,6 +1,6 @@
 %!PS
 
-% This version 21:15 Monday 10th August 2026
+% This version 20:20 Monday 7th December 2026
 
 % Copyright Julian D. A. Wiseman 1988 to 2026.  http://github.com/jdaw1/placemat/#readme
 % This sofware is licensed under the GNU General Public License v3.0.
@@ -17,7 +17,7 @@
 % Essentials  %
 % % % % % % % %
 
-/ParametersVersionDateTimeAdobeFormat (D:202608102115) def
+/ParametersVersionDateTimeAdobeFormat (D:202612072040) def
 
 /Circlearrays [
 	[ (Quinta do Noval)          (1970)   (bot. The Wine Society) ]
@@ -61,7 +61,7 @@
 
 % Headers... are arrays of even length, alternately an item of PageOrdering, and the relevant compound string.
 /HeadersLeft [
-	0  [(Boot & Flogger, T) {-0.08 Kern} (uesday 17) {SuperscriptOn} (st) {SuperscriptOff} ( November 2026)]
+	0  [(Boot & Flogger, T) {-0.08 Kern} (uesday 20) {SuperscriptOn} (th) {SuperscriptOff} ( April 2027)]
 ] def  % /HeadersLeft
 /HeadersCenter [
 	0  [(1970s)]
@@ -69,9 +69,9 @@
 /HeadersRight [
 	0
 	[
-		(www) {-0.12 Kern} (.) {-0.12 Kern} (ThePortForum.com, )
-		% (www) {-0.08 Kern} (.) {-0.12 Kern} (W) {-0.08 Kern} (orldOf) {+0.12 Kern} (Port.de, )
-		(www) {-0.12 Kern} (.JDAWiseman.com)
+		(www) {-0.08 Kern} (.) {-0.08 Kern} (ThePortForum.) {-0.04 Kern} (com, )
+		% (www) {-0.08 Kern} (.) {-0.12 Kern} (W) {-0.08 Kern} (orld) {+0.04 Kern} (Of) {+0.08 Kern} (Port.) {-0.04 Kern} (de, )
+		(www) {-0.16 Kern} (.JDA) {-0.04 Kern} (Wiseman.) {-0.04 Kern} (com)
 	]
 ] def  % /HeadersRight
 
@@ -79,8 +79,8 @@
 % Links for some restaurants and many Port houses at http://GitHub.com/jdaw1/placemat/blob/main/PostScript/ExternalLinks_data.ps
 /ExternalLinks [
 	false   (Thread on ThePortForum.com)                 (http://www.ThePortForum.com/viewtopic.php?t=00175&view=unread#unread)
-%	false   (Latest version this placemat)               (http://www.JDAWiseman.com/2026/    .pdf)
-%	true    (in list of placemats)                       (http://www.JDAWiseman.com/papers/placemat/placemats_list.html#a2026MMDD)
+%	false   (Latest version this placemat)               (http://www.JDAWiseman.com/2027/    .pdf)
+%	true    (in list of placemats)                       (http://www.JDAWiseman.com/papers/placemat/placemats_list.html#a2027MMDD)
 	false   (Boot & Flogger)                             (http://www.davy.co.uk/wine-bar/boot-and-flogger/)
 	true    [/ellipsis (OpenStreetMap)]                  (http://www.OpenStreetMap.org/node/534961998)
 	true    [/ellipsis (google.co.uk)]                   (http://goo.gl/maps/7NEiwAMEZpG2)
@@ -89,7 +89,7 @@
 	true    [/ellipsis (bing.com)]                       (http://www.bing.com/maps?where1=SE1+1TA)
 ] def  % /ExternalLinks
 
-/CopyrightStatementPlacemats (Copyright 2026 Julian D. A. Wiseman of www.JDAWiseman.com) def
+/CopyrightStatementPlacemats (Copyright 2027 Julian D. A. Wiseman of www.JDAWiseman.com) def
 
 % % % % % % % % % % %
 % Non-Glasses Pages %
@@ -730,14 +730,14 @@ if} bind def  % /VoteRecorderCrossedBox
 
 /OneCircleBackgroundPaintCode
 {
-	% As of Jan 2026, largest number of flights in a single file has been five. So nine hopefully enough.
+	% As of Dec 2026, largest number of flights in a single file has been five. So nine likely sufficient.
 	[
-		{1   setgray}  % White
-		{0.9 setgray}  % Very pale grey
+		{   1           setgray    }  % White
+		{   0.9         setgray    }  % Very pale grey
 		{0.9  1    0.9  setrgbcolor}  % Very pale green
 		{1    0.9  0.9  setrgbcolor}  % Very pale pink
 		{0.9  0.9  1    setrgbcolor}  % Very pale blue
-		{0.75 setgray}  % Pale grey
+		{   0.75        setgray    }  % Pale grey
 		{0.75 1    0.75 setrgbcolor}  % Pale green
 		{1    0.75 0.75 setrgbcolor}  % Pale pink
 		{0.75 0.75 1    setrgbcolor}  % Pale blue
@@ -851,7 +851,7 @@ if} bind def  % /VoteRecorderCrossedBox
 % that nothing remains on it. OutputToLog outputs stuff according to OutputLogToLog and OutputLogToPage.
 
 /usertimeStart usertime def
-/SoftwareVersionDateTimeAdobeFormat (D:202608102115) def
+/SoftwareVersionDateTimeAdobeFormat (D:202612072040) def
 /DeBugLevel 9999 def  % Smaller numbers are smaller more-core routines.
 
 RandomisationSeed srand
@@ -7418,7 +7418,7 @@ DesMaxLength 0 ge {ConcatenateToMark OutputToLog} {cleartomark} ifelse   end
 		usertimeInterval dup cvi 2 copy eq {exch} if pop ( seconds)  % Recent Distiller versions seem to report usertime in whole seconds.
 		usertimeInterval       60 div dup 1   ge {1 FormatDecimalPlaces ( ~= ) exch ( minutes)} {pop exit} ifelse  % There have been some distillation times of multiple minutes.
 		usertimeInterval     3600 div dup 1   ge {1 FormatDecimalPlaces ( ~= ) exch ( hours)  } {pop exit} ifelse  % If time exceeds a few minutes, deactivate FillTitles and FillPlaceNames.
-		usertimeInterval    86400 div dup 0.5 ge {1 FormatDecimalPlaces ( ~= ) exch ( days)   } {pop exit} ifelse  % As of Jan 2026, JDAW's longest distillation time has been ~=22 minutes.
+		usertimeInterval    86400 div dup 0.5 ge {1 FormatDecimalPlaces ( ~= ) exch ( days)   } {pop exit} ifelse  % As of Dec 2026, JDAW's longest distillation time has been ~=22 minutes.
 		usertimeInterval  2629800 div dup 0.5 ge {1 FormatDecimalPlaces ( ~= ) exch ( months) } {pop exit} ifelse  % Julian year of 365.25 days, divided by 12. PostScript's max integer = 2^31 ms ~= 24 days + 20 hours + 31 minutes ~= 0.8 months.
 		usertimeInterval 31557600 div dup 0.5 ge {1 FormatDecimalPlaces ( ~= ) exch ( years)  } {pop exit} ifelse  % Years?! Something is very amiss.
 	} repeat  % 1
@@ -13364,7 +13364,7 @@ DesMaxLength 0 ge {ConcatenateToMark OutputToLog} {cleartomark} ifelse   end
 				} repeat  % 1
 				/StarRadius  mark
 					10
-					TitlesFont TastingNotesTitlesFontSizeMax SelectFont (DFGKNOSTVW) StringHeight  1 //Sqrt5 5 div sub mul  % Embedded constant string
+					<< /WithinTitles 0 /WithinPage 0 >> begin TitlesFont end TastingNotesTitlesFontSizeMax SelectFont (DFGKNOSTVW) StringHeight  1 //Sqrt5 5 div sub mul  % Embedded constant string
 					TastingNotesStarTops TNSheetNum get dup length 1 sub get MgnB sub  TNrows dup 0 le {pop} {1 sub yStepFactor mul 2 add div} ifelse 2 div  % Approx, because stars packed tighter than circles. Final "2 div" to take not more than half space.
 					PageWidth MgnL MgnR add sub 0.25 mul  TNcols dup 0 eq {pop} {1 sub xStepFactor mul 2 add div} ifelse  % Approx, because stars packed tighter than circles
 				MinToMark   def  % /StarRadius
